@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#10251f">
+    <title>Un regalo de Navidad</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="weather-layer" id="weather-layer" aria-hidden="true"></div>
+    <main class="experience">
+        <section class="intro" id="intro" aria-labelledby="intro-title">
+            <p class="eyebrow">Una sorpresa para ti</p>
+            <h1 id="intro-title">La magia de Navidad</h1>
+            <p class="intro-copy">Escribe un nombre para preparar tu sorpresa.</p>
+            <form class="recipient-form" id="recipient-form">
+                <div class="recipient-field">
+                    <label for="recipient-name">¿A quién va dirigida?</label>
+                    <input id="recipient-name" name="recipientName" type="text" autocomplete="name" maxlength="32" placeholder="Escribe un nombre" required>
+                </div>
+                <button class="gift-button" id="open-gift" type="submit" aria-label="Abrir el regalo de Navidad">
+                    <span class="gift" aria-hidden="true">
+                        <span class="gift-bow"></span>
+                        <span class="gift-lid"></span>
+                        <span class="gift-box"><span class="gift-ribbon"></span></span>
+                        <span class="gift-burst">
+                            <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+                        </span>
+                    </span>
+                    <span class="gift-hint">Toca para abrir</span>
+                </button>
+            </form>
+        </section>
+
+        <section class="reveal" id="reveal" aria-label="Carta navideña para ti" aria-hidden="true">
+            <div class="letter-panel" id="letter-panel" hidden>
+                <p class="letter-eyebrow">Una Navidad para recordar</p>
+                <h2 class="letter-title">¡Feliz Navidad,<span id="recipient-greeting">para ti!</span></h2>
+                <p class="letter-copy">Deseo que pases una Navidad muy bonita, en compañía de tus seres queridos y llena de momentos que te hagan sonreír.</p>
+                <p class="letter-copy">Que la alegría, la paz y el cariño te acompañen hoy y durante todo el año.</p>
+                <p class="letter-signature">Con mucho cariño <span aria-hidden="true">♥</span></p>
+            </div>
+
+            <div class="tree-panel">
+                <div class="tree" aria-label="Un árbol de Navidad creciendo" role="img">
+                    <span class="star">★</span>
+                    <span class="tree-layer layer-one"></span>
+                    <span class="tree-layer layer-two"></span>
+                    <span class="tree-layer layer-three"></span>
+                    <span class="tree-trunk"></span>
+                    <span class="tree-gift gift-one" aria-hidden="true"><i></i></span>
+                    <span class="tree-gift gift-two" aria-hidden="true"><i></i></span>
+                    <span class="tree-gift gift-three" aria-hidden="true"><i></i></span>
+                    <span class="garland garland-one"></span>
+                    <span class="garland garland-two"></span>
+                    <span class="ornament ornament-one"></span>
+                    <span class="ornament ornament-two"></span>
+                    <span class="ornament ornament-three"></span>
+                    <span class="ornament ornament-four"></span>
+                    <span class="ornament ornament-five"></span>
+                    <span class="tree-light light-one"></span>
+                    <span class="tree-light light-two"></span>
+                    <span class="tree-light light-three"></span>
+                    <span class="tree-light light-four"></span>
+                    <span class="tree-light light-five"></span>
+                    <span class="tree-light light-six"></span>
+                    <span class="tree-light light-seven"></span>
+                    <span class="tree-light light-eight"></span>
+                    <span class="tree-light light-nine"></span>
+                    <span class="tree-light light-ten"></span>
+                    <span class="tree-glow"></span>
+                </div>
+                <p class="tree-caption">La magia está en compartir</p>
+                <div class="snow-horizon" id="snow-horizon" aria-hidden="true"></div>
+                <div class="snowman-layer" id="snowman-layer" aria-hidden="true"></div>
+            </div>
+
+            <div class="countdown-panel" aria-live="polite">
+                <div class="countdown-intro">
+                    <p class="eyebrow" id="countdown-eyebrow">La espera más bonita</p>
+                    <h3 id="countdown-title">Navidad está cerca</h3>
+                    <p class="countdown-date" id="countdown-date">25 de diciembre</p>
+                </div>
+                <div class="countdown" id="countdown" aria-label="Cuenta regresiva">
+                    <div class="time-unit"><span id="days">00</span><small>días</small></div>
+                    <span class="time-separator">:</span>
+                    <div class="time-unit"><span id="hours">00</span><small>horas</small></div>
+                    <span class="time-separator">:</span>
+                    <div class="time-unit"><span id="minutes">00</span><small>minutos</small></div>
+                    <span class="time-separator">:</span>
+                    <div class="time-unit"><span id="seconds">00</span><small>segundos</small></div>
+                </div>
+                <p class="return-invitation" id="return-invitation">Vuelve después de la medianoche para descubrir tu mensaje de Navidad.</p>
+                <p class="merry-message" id="merry-message" hidden>¡Feliz Navidad!<span>Que tu día esté lleno de alegría y amor.</span></p>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        const intro = document.querySelector("#intro");
+        const reveal = document.querySelector("#reveal");
+        const letterPanel = document.querySelector("#letter-panel");
+        const recipientForm = document.querySelector("#recipient-form");
+        const recipientInput = document.querySelector("#recipient-name");
+        const recipientGreeting = document.querySelector("#recipient-greeting");
+        const giftButton = document.querySelector("#open-gift");
+        const countdown = document.querySelector("#countdown");
+        const merryMessage = document.querySelector("#merry-message");
+        const countdownTitle = document.querySelector("#countdown-title");
+        const countdownEyebrow = document.querySelector("#countdown-eyebrow");
+        const countdownDate = document.querySelector("#countdown-date");
+        const returnInvitation = document.querySelector("#return-invitation");
+        const treePanel = document.querySelector(".tree-panel");
+        const snowHorizon = document.querySelector("#snow-horizon");
+        const snowmanLayer = document.querySelector("#snowman-layer");
+        const timeFields = {
+            days: document.querySelector("#days"),
+            hours: document.querySelector("#hours"),
+            minutes: document.querySelector("#minutes"),
+            seconds: document.querySelector("#seconds")
+        };
+        const weatherLayer = document.querySelector("#weather-layer");
+        const snowflakeCount = 48;
+        for (let flakeIndex = 0; flakeIndex < snowflakeCount; flakeIndex += 1) {
+            const flake = document.createElement("span");
+            flake.className = "snowflake";
+            flake.style.setProperty("--flake-left", `${Math.random() * 100}%`);
+            flake.style.setProperty("--flake-size", `${(1.5 + Math.random() * 2.5).toFixed(1)}px`);
+            flake.style.setProperty("--flake-opacity", (0.25 + Math.random() * 0.55).toFixed(2));
+            flake.style.setProperty("--flake-duration", `${(7 + Math.random() * 8).toFixed(1)}s`);
+            flake.style.setProperty("--flake-delay", `${-Math.random() * 15}s`);
+            flake.style.setProperty("--flake-drift", `${Math.round((Math.random() - 0.5) * 100)}px`);
+            weatherLayer.append(flake);
+        }
+
+        const snowmanCount = Math.floor(Math.random() * 6) + 1;
+        const snowmen = [];
+        const compactSnowmanScale = window.matchMedia("(max-width: 480px)").matches;
+        const snowmanScaleRange = compactSnowmanScale ? 0.2 : 0.45;
+        for (let snowmanIndex = 0; snowmanIndex < snowmanCount; snowmanIndex += 1) {
+            const snowman = document.createElement("span");
+            snowman.className = "snowman";
+            snowman.style.setProperty("--snowman-left", `${Math.random() * 100}%`);
+            snowman.style.setProperty("--snowman-bottom", "0px");
+            snowman.style.setProperty("--snowman-scale", (0.7 + Math.random() * snowmanScaleRange).toFixed(2));
+            snowman.style.setProperty("--snowman-delay", `${(Math.random() * 0.4).toFixed(2)}s`);
+            const nose = document.createElement("b");
+            nose.className = "snowman-nose";
+            snowman.append(nose, document.createElement("i"));
+            snowmanLayer.append(snowman);
+            snowmen.push(snowman);
+        }
+        const snowmanTreeOffset = (Math.random() - 0.5) * 5;
+
+        function positionSnowmanOverTree() {
+            if (!snowmen.length) return;
+
+            const panelBounds = treePanel.getBoundingClientRect();
+            const treeElement = document.querySelector(".tree");
+            const treeBounds = treeElement.getBoundingClientRect();
+            const revealBounds = reveal.getBoundingClientRect();
+            if (!panelBounds.width || !treeBounds.width || !revealBounds.width) return;
+
+            const revealStyles = getComputedStyle(reveal);
+            const leftInset = parseFloat(revealStyles.borderLeftWidth);
+            const rightInset = parseFloat(revealStyles.borderRightWidth);
+            const fieldWidth = revealBounds.width - leftInset - rightInset;
+            const fieldLeft = revealBounds.left + leftInset - panelBounds.left;
+            for (const layer of [snowHorizon, snowmanLayer]) {
+                layer.style.left = `${fieldLeft}px`;
+                layer.style.width = `${fieldWidth}px`;
+            }
+
+            const fieldBounds = snowHorizon.getBoundingClientRect();
+            const fieldBottom = fieldBounds.bottom;
+            const meadowDepth = 85;
+            const meadowTop = fieldBottom - meadowDepth;
+            const treeScale = treeBounds.width / treeElement.offsetWidth;
+            const treeCenter = treeBounds.left + treeBounds.width / 2;
+            const triangleLayers = [...treeElement.querySelectorAll(".tree-layer")].map((layer) => {
+                const layerStyles = getComputedStyle(layer);
+                return {
+                    top: treeBounds.top + layer.offsetTop * treeScale,
+                    height: parseFloat(layerStyles.borderBottomWidth) * treeScale,
+                    halfWidth: parseFloat(layerStyles.borderLeftWidth) * treeScale
+                };
+            });
+            const obstacles = [
+                treeElement.querySelector(".tree-trunk"),
+                ...treeElement.querySelectorAll(".tree-gift"),
+                treePanel.querySelector(".tree-caption"),
+                ...reveal.querySelectorAll(".letter-panel:not([hidden]), .countdown-intro, .countdown, .countdown-date")
+            ].filter(Boolean).map((element) => {
+                const bounds = element.getBoundingClientRect();
+                return { left: bounds.left, right: bounds.right, top: bounds.top, bottom: bounds.bottom };
+            });
+            const placed = [];
+            const hasCollision = (candidate) => {
+                for (const layer of triangleLayers) {
+                    const overlapBottom = Math.min(candidate.bottom, layer.top + layer.height);
+                    const overlapTop = Math.max(candidate.top, layer.top);
+                    if (overlapBottom <= overlapTop) continue;
+
+                    const halfWidth = layer.halfWidth * ((overlapBottom - layer.top) / layer.height);
+                    if (candidate.left < treeCenter + halfWidth + 4 && candidate.right > treeCenter - halfWidth - 4) {
+                        return true;
+                    }
+                }
+
+                const paddedObstacles = obstacles.some((obstacle) =>
+                    candidate.left < obstacle.right + 8 && candidate.right > obstacle.left - 8 &&
+                    candidate.top < obstacle.bottom + 5 && candidate.bottom > obstacle.top - 5
+                );
+                if (paddedObstacles) return true;
+
+                return placed.some((other) =>
+                    candidate.left < other.right + 12 && candidate.right > other.left - 12 &&
+                    candidate.top < other.bottom + 8 && candidate.bottom > other.top - 8
+                );
+            };
+
+            const sortedSnowmen = [...snowmen].sort((first, second) =>
+                parseFloat(second.style.getPropertyValue("--snowman-scale")) -
+                parseFloat(first.style.getPropertyValue("--snowman-scale"))
+            );
+            for (const snowman of sortedSnowmen) {
+                const scale = parseFloat(snowman.style.getPropertyValue("--snowman-scale"));
+                const width = 45 * scale;
+                const height = 63 * scale;
+                const maxBottomOffset = Math.max(0, Math.min(24, meadowDepth - height - 8));
+                let positionFound = false;
+
+                for (let attempt = 0; attempt < 1600; attempt += 1) {
+                    const centerX = fieldBounds.left + width / 2 + Math.random() * (fieldBounds.width - width);
+                    const bottomOffset = Math.random() * maxBottomOffset;
+                    const candidate = {
+                        left: centerX - width / 2,
+                        right: centerX + width / 2,
+                        bottom: fieldBottom - bottomOffset,
+                        top: fieldBottom - bottomOffset - height
+                    };
+                    if (candidate.top < meadowTop || hasCollision(candidate)) continue;
+
+                    snowman.style.setProperty("--snowman-left", `${((centerX - fieldBounds.left) / fieldBounds.width) * 100}%`);
+                    snowman.style.setProperty("--snowman-bottom", `${bottomOffset}px`);
+                    placed.push(candidate);
+                    positionFound = true;
+                    break;
+                }
+
+                if (!positionFound) snowman.remove();
+            }
+        }
+
+        window.addEventListener("resize", () => window.requestAnimationFrame(positionSnowmanOverTree));
+
+        let recipientName = "";
+
+        recipientInput.addEventListener("input", () => recipientInput.setCustomValidity(""));
+
+        recipientForm.addEventListener("submit", (event) => {
+            event.preventDefault();
+            const recipient = recipientInput.value.trim();
+            if (!recipient) {
+                recipientInput.setCustomValidity("Escribe un nombre para continuar.");
+                recipientInput.reportValidity();
+                return;
+            }
+
+            recipientName = recipient;
+            recipientGreeting.textContent = `${recipient}!`;
+            updateCountdown();
+            giftButton.disabled = true;
+            intro.classList.add("is-opening");
+            window.setTimeout(() => {
+                intro.hidden = true;
+                reveal.classList.add("is-visible");
+                reveal.setAttribute("aria-hidden", "false");
+                positionSnowmanOverTree();
+                window.setTimeout(() => reveal.classList.add("is-growing"), 150);
+            }, 950);
+        });
+
+        function updateCountdown() {
+            const now = new Date();
+            const christmasStart = new Date(now.getFullYear(), 11, 25);
+            const christmasEnd = new Date(now.getFullYear(), 11, 26);
+            const isChristmasDay = now >= christmasStart && now < christmasEnd;
+            const wasChristmasView = reveal.classList.contains("is-christmas");
+
+            if (isChristmasDay) {
+                letterPanel.hidden = false;
+                reveal.classList.add("is-christmas");
+                reveal.classList.remove("is-countdown");
+                countdown.hidden = true;
+                returnInvitation.hidden = true;
+                merryMessage.hidden = false;
+                countdownTitle.textContent = isChristmasDay ? "Hoy es Navidad" : "La Navidad llegó";
+                countdownEyebrow.textContent = "Llegó el día";
+                countdownDate.hidden = true;
+                if (!wasChristmasView && reveal.classList.contains("is-visible")) {
+                    window.requestAnimationFrame(positionSnowmanOverTree);
+                }
+                return;
+            }
+
+            letterPanel.hidden = true;
+            reveal.classList.add("is-countdown");
+            reveal.classList.remove("is-christmas");
+            countdown.hidden = false;
+            returnInvitation.hidden = false;
+            merryMessage.hidden = true;
+            countdownEyebrow.textContent = "La espera más bonita";
+            countdownDate.hidden = false;
+            const target = now < christmasStart
+                ? christmasStart
+                : new Date(now.getFullYear() + 1, 11, 25);
+            const remaining = Math.max(0, target - now);
+            const totalSeconds = Math.floor(remaining / 1000);
+            const values = {
+                days: Math.floor(totalSeconds / 86400),
+                hours: Math.floor((totalSeconds % 86400) / 3600),
+                minutes: Math.floor((totalSeconds % 3600) / 60),
+                seconds: totalSeconds % 60
+            };
+
+            if (values.days > 0) {
+                countdownTitle.textContent = `Faltan ${values.days} ${values.days === 1 ? "día" : "días"} para Navidad, ${recipientName}.`;
+            } else if (values.hours > 0) {
+                countdownTitle.textContent = `Faltan ${values.hours} ${values.hours === 1 ? "hora" : "horas"} para Navidad, ${recipientName}.`;
+            } else if (values.minutes > 0) {
+                countdownTitle.textContent = `Faltan ${values.minutes} ${values.minutes === 1 ? "minuto" : "minutos"} para Navidad, ${recipientName}.`;
+            } else {
+                countdownTitle.textContent = `Faltan unos segundos para Navidad, ${recipientName}.`;
+            }
+
+            for (const [unit, value] of Object.entries(values)) {
+                timeFields[unit].textContent = String(value).padStart(2, "0");
+            }
+
+            if (wasChristmasView && reveal.classList.contains("is-visible")) {
+                window.requestAnimationFrame(positionSnowmanOverTree);
+            }
+        }
+
+        updateCountdown();
+        window.setInterval(updateCountdown, 1000);
+    </script>
+</body>
+</html>
